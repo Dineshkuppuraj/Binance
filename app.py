@@ -15,9 +15,15 @@ GLOBAL_CLIENT = {}
 api_data = []
 if(produc):
     api_data = json.loads(os.environ.get("D",None))
+
+
 for e in api_data:
     for each in api_data[e]: 
-        GLOBAL_CLIENT[each[0]] =Client(each[1],each[2]);
+        client = Client(each[1], each[2])
+        client.API_URL = 'https://testnet.binancefuture.com/fapi'
+        GLOBAL_CLIENT[each[0]] = client
+
+
 #client = Client(api_key_, api_secret_)
 
 app = Flask(__name__)
